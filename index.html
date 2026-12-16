@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0759a8" />
+    <link rel="icon" type="image/png" href="image/geraipedia-logo.png" />
+    <meta
+      name="description"
+      content="Gerai Pedia — belanja produk digital dan kebutuhan fisik dengan mudah, cepat, dan praktis."
+    />
+    <title>Gerai Pedia — Semua Kebutuhan, Satu Gerai</title>
+    <style>
+      :root {
+        --blue: #0866b5;
+        --blue-deep: #073d82;
+        --blue-dark: #082b60;
+        --orange: #f28a28;
+        --orange-soft: #fff1e3;
+        --ink: #15243a;
+        --muted: #6d7b8d;
+        --line: #e7edf4;
+        --surface: #f5f8fc;
+        --white: #fff;
+        --shadow: 0 18px 48px rgba(14, 47, 86, 0.1);
+        --radius: 22px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.55;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .container {
+        width: min(1160px, calc(100% - 40px));
+        margin: auto;
+      }
+      .topline {
+        background: linear-gradient(90deg, var(--blue-deep), var(--blue));
+        color: #eaf4ff;
+        text-align: center;
+        font-size: 12px;
+        padding: 9px 16px;
+        letter-spacing: 0.2px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(231, 237, 244, 0.9);
+      }
+      .nav {
+        height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        display: block;
+      }
+      .hero-logo {
+        width: 260px;
+        height: 260px;
+        object-fit: contain;
+        display: block;
+        margin: auto;
+      }
+
+      .footer-logo {
+        width: 35px;
+        height: 35px;
+        object-fit: contain;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: max-content;
+      }
+      .brand img {
+        width: 54px;
+        height: 54px;
+        object-fit: contain;
+      }
+      .brand-name {
+        font-weight: 850;
+        font-size: 21px;
+        letter-spacing: -0.8px;
+        color: var(--blue-deep);
+        line-height: 1.05;
+      }
+      .brand-name span {
+        color: var(--orange);
+      }
+      .brand-tag {
+        font-size: 10px;
+        color: #8290a2;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-top: 5px;
+      }
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        color: #536276;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .navlinks a:hover {
+        color: var(--blue);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-weight: 750;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: 0.2s;
+      }
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+        box-shadow: 0 8px 20px rgba(8, 102, 181, 0.2);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(8, 102, 181, 0.25);
+      }
+      .btn-light {
+        background: #eef5fc;
+        color: var(--blue-deep);
+      }
+      .menu-toggle {
+        display: none;
+        background: #f0f5fb;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px;
+        color: var(--blue-deep);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 76px 0 72px;
+        background:
+          radial-gradient(
+            circle at 83% 20%,
+            rgba(242, 138, 40, 0.18),
+            transparent 24%
+          ),
+          linear-gradient(120deg, #f3f8fe 0%, #fff 58%, #fff8f0 100%);
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        width: 460px;
+        height: 460px;
+        border: 1px solid rgba(8, 102, 181, 0.09);
+        border-radius: 50%;
+        right: -145px;
+        bottom: -280px;
+        box-shadow:
+          0 0 0 35px rgba(8, 102, 181, 0.025),
+          0 0 0 75px rgba(8, 102, 181, 0.02);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 45px;
+        position: relative;
+        z-index: 1;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e8f2fc;
+        color: var(--blue-deep);
+        padding: 8px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+      .eyebrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--orange);
+        display: inline-block;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 61px);
+        line-height: 1.08;
+        letter-spacing: -2.8px;
+        margin: 20px 0 18px;
+        color: #102b50;
+      }
+      h1 span {
+        color: var(--blue);
+        position: relative;
+      }
+      .hero-copy {
+        font-size: 16px;
+        color: #637287;
+        max-width: 510px;
+        line-height: 1.8;
+        margin: 0 0 27px;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-note {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+        color: #748195;
+        font-size: 11px;
+        font-weight: 650;
+      }
+      .hero-note span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .check {
+        color: #15966b;
+        font-weight: 900;
+      }
+      .hero-art {
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .art-glow {
+        position: absolute;
+        width: 330px;
+        height: 330px;
+        border-radius: 50%;
+        background: linear-gradient(
+          145deg,
+          rgba(8, 102, 181, 0.13),
+          rgba(242, 138, 40, 0.13)
+        );
+        filter: blur(2px);
+      }
+      .hero-logo {
+        position: relative;
+        width: min(360px, 80%);
+        filter: drop-shadow(0 24px 28px rgba(6, 45, 91, 0.18));
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .floating-card {
+        position: absolute;
+        background: #fff;
+        border: 1px solid #edf1f6;
+        border-radius: 15px;
+        padding: 13px 16px;
+        box-shadow: var(--shadow);
+        font-size: 12px;
+        font-weight: 800;
+        color: #32445c;
+      }
+      .floating-card small {
+        display: block;
+        color: #8793a2;
+        font-size: 10px;
+        font-weight: 550;
+        margin-top: 2px;
+      }
+      .float-one {
+        top: 44px;
+        right: 0;
+      }
+      .float-two {
+        bottom: 40px;
+        left: 0;
+      }
+      .float-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 29px;
+        height: 29px;
+        border-radius: 9px;
+        background: var(--orange-soft);
+        color: #d87516;
+        margin-right: 7px;
+      }
+      .trust-strip {
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .trust-items {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 22px 0;
+        gap: 20px;
+      }
+      .trust-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #536276;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .trust-icon {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        background: #eef5fc;
+        border-radius: 12px;
+        color: var(--blue);
+        font-size: 18px;
+      }
+      section {
+        padding: 76px 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+      .section-kicker {
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 1.7px;
+      }
+      h2 {
+        font-size: clamp(27px, 3vw, 37px);
+        letter-spacing: -1.2px;
+        color: #142e50;
+        margin: 7px 0 0;
+        line-height: 1.2;
+      }
+      .section-desc {
+        color: var(--muted);
+        font-size: 13px;
+        max-width: 480px;
+        margin: 9px 0 0;
+      }
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .category {
+        padding: 23px 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .category:hover,
+      .category.active {
+        border-color: #9fc6eb;
+        box-shadow: 0 12px 30px rgba(20, 76, 130, 0.08);
+        transform: translateY(-3px);
+      }
+      .category.active {
+        background: #f4f9ff;
+      }
+      .category-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: #eaf3fc;
+        font-size: 22px;
+        margin-bottom: 15px;
+      }
+      .category:nth-child(even) .category-icon {
+        background: #fff1e4;
+      }
+      .category strong {
+        font-size: 14px;
+        display: block;
+      }
+      .category small {
+        color: #8995a4;
+        font-size: 11px;
+      }
+      .products-section {
+        background: var(--surface);
+      }
+      .product-tools {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .search-wrap {
+        position: relative;
+        min-width: 240px;
+        flex: 1;
+        max-width: 330px;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 12px 14px 12px 40px;
+        border: 1px solid #e1e8f0;
+        border-radius: 12px;
+        background: #fff;
+        outline: none;
+        font-size: 12px;
+      }
+      .search-wrap input:focus {
+        border-color: #8bb9e3;
+        box-shadow: 0 0 0 3px #e4f1fd;
+      }
+      .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 10px;
+        color: #8a98a9;
+      }
+      .filter-select {
+        padding: 12px 34px 12px 13px;
+        border: 1px solid #e1e8f0;
+        border-radius: 12px;
+        background: #fff;
+        color: #59687b;
+        font-size: 12px;
+        outline: none;
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .product-card {
+        background: #fff;
+        border: 1px solid #e8edf3;
+        border-radius: 19px;
+        overflow: hidden;
+        transition: 0.25s;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 38px rgba(22, 58, 99, 0.1);
+      }
+      .product-visual {
+        height: 190px;
+        background: linear-gradient(135deg, #eaf3fc, #f7faff);
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .product-visual.orange {
+        background: linear-gradient(135deg, #fff0e1, #fff9f3);
+      }
+      .product-visual.green {
+        background: linear-gradient(135deg, #e8f7f0, #f6fcf9);
+      }
+      .product-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-emoji {
+        font-size: 68px;
+        filter: drop-shadow(0 10px 10px rgba(26, 58, 91, 0.12));
+      }
+      .product-badge {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        background: #fff;
+        color: var(--blue-deep);
+        font-size: 9px;
+        font-weight: 850;
+        padding: 6px 9px;
+        border-radius: 30px;
+        box-shadow: 0 4px 12px #1234;
+      }
+      .product-content {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .product-category {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #8a98a9;
+        font-weight: 850;
+      }
+      .product-title {
+        font-size: 15px;
+        margin: 6px 0 5px;
+        color: #1a304d;
+      }
+      .product-desc {
+        font-size: 11px;
+        color: #8190a1;
+        line-height: 1.6;
+        margin: 0 0 15px;
+        min-height: 35px;
+      }
+      .product-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .price {
+        font-size: 24px;
+        color: var(--blue-deep);
+        font-weight: 850;
+        letter-spacing: -0.4px;
+      }
+      .buy-btn {
+        padding: 10px 13px;
+        font-size: 11px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+      .empty-state {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 55px 15px;
+        color: #8190a1;
+        background: #fff;
+        border: 1px dashed #d9e2ec;
+        border-radius: 18px;
+      }
+      .empty-state b {
+        display: block;
+        color: #354963;
+        margin-bottom: 5px;
+      }
+      .product-featured {
+        border: 2px solid #f3bd4d;
+        box-shadow: 0 14px 36px #c58c2520;
+        position: relative;
+      }
+      .product-featured:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: 18px;
+        box-shadow: inset 0 0 0 1px #fff8;
+      }
+      .product-featured .product-visual {
+        height: 225px;
+        background: linear-gradient(135deg, #e5f2ff, #fff4d8);
+      }
+      .discount-ribbon {
+        position: absolute;
+        right: 13px;
+        top: 14px;
+        background: #e83e52;
+        color: #fff;
+        padding: 7px 11px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 0 5px 14px #e83e5240;
+      }
+      .featured-tag {
+        position: absolute;
+        bottom: 12px;
+        left: 13px;
+        background: #14243bdb;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.6px;
+      }
+      .product-featured .product-title {
+        font-size: 21px;
+      }
+      .old-price {
+        font-size: 16px;
+        color: #8996a7;
+        text-decoration: line-through;
+        display: block;
+      }
+      .saving-note {
+        display: block;
+        color: #d63d4f;
+        font-size: 10px;
+        font-weight: 800;
+        margin-top: 1px;
+      }
+      .benefit-section {
+        background: #fff;
+      }
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .benefit {
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .benefit .category-icon {
+        margin-bottom: 16px;
+      }
+      .benefit h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      .benefit p {
+        font-size: 12px;
+        color: #7b899a;
+        line-height: 1.75;
+        margin: 0;
+      }
+      .cta {
+        padding: 0 0 76px;
+      }
+      .cta-panel {
+        border-radius: 25px;
+        padding: 42px 48px;
+        background: linear-gradient(115deg, #073b7d, #0870bd 72%, #1680c2);
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-panel:after {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 1px solid #ffffff20;
+        border-radius: 50%;
+        right: 15%;
+        top: -190px;
+        box-shadow:
+          0 0 0 35px #ffffff09,
+          0 0 0 75px #ffffff08;
+      }
+      .cta-panel h2 {
+        color: #fff;
+        font-size: 29px;
+        margin: 0 0 9px;
+      }
+      .cta-panel p {
+        color: #d5e8f8;
+        font-size: 12px;
+        margin: 0;
+      }
+      .cta-panel .btn {
+        background: var(--orange);
+        color: #fff;
+        position: relative;
+        z-index: 1;
+        white-space: nowrap;
+      }
+      footer {
+        background: #071f41;
+        color: #c7d5e6;
+        padding: 48px 0 20px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 45px;
+        padding-bottom: 35px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-weight: 850;
+        font-size: 19px;
+      }
+      .footer-brand img {
+        width: 45px;
+        height: 45px;
+        object-fit: contain;
+      }
+      .footer-about {
+        font-size: 11px;
+        color: #9eb2c9;
+        max-width: 330px;
+        line-height: 1.8;
+        margin-top: 14px;
+      }
+      footer h4 {
+        font-size: 12px;
+        color: #fff;
+        margin: 5px 0 15px;
+      }
+      .footer-links {
+        display: grid;
+        gap: 10px;
+        font-size: 11px;
+        color: #a9bbcf;
+      }
+      .footer-links a:hover {
+        color: #fff;
+      }
+      .copyright {
+        border-top: 1px solid #ffffff19;
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 10px;
+        color: #8199b5;
+      }
+      .notice {
+        font-size: 10px;
+        color: #8190a1;
+        margin-top: 16px;
+      }
+      @media (max-width: 900px) {
+        .navlinks {
+          gap: 16px;
+        }
+        .hero-grid {
+          gap: 15px;
+        }
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .container {
+          width: min(100% - 30px, 560px);
+        }
+        .nav {
+          height: 70px;
+        }
+        .brand img {
+          width: 46px;
+          height: 46px;
+        }
+        .brand-name {
+          font-size: 18px;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .navlinks {
+          display: none;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          right: 0;
+          padding: 18px 22px 22px;
+          background: #fff;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+        }
+        .navlinks.open {
+          display: flex;
+        }
+        .nav-actions .btn {
+          display: none;
+        }
+        .hero {
+          padding: 52px 0 45px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-copy {
+          margin-left: auto;
+          margin-right: auto;
+          font-size: 14px;
+        }
+        .hero-buttons,
+        .hero-note {
+          justify-content: center;
+        }
+        .hero-art {
+          min-height: 280px;
+        }
+        .hero-logo {
+          width: 240px;
+        }
+        .art-glow {
+          width: 250px;
+          height: 250px;
+        }
+        .float-one {
+          right: 0;
+          top: 15px;
+        }
+        .float-two {
+          left: 0;
+          bottom: 15px;
+        }
+        .trust-items {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 18px 0;
+        }
+        .trust-item {
+          justify-content: flex-start;
+        }
+        section {
+          padding: 58px 0;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .category-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 11px;
+        }
+        .category {
+          padding: 17px 14px;
+        }
+        .category-icon {
+          width: 42px;
+          height: 42px;
+          font-size: 19px;
+        }
+        .product-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .product-visual {
+          height: 145px;
+        }
+        .product-emoji {
+          font-size: 52px;
+        }
+        .product-content {
+          padding: 13px;
+        }
+        .product-title {
+          font-size: 13px;
+        }
+        .product-desc {
+          font-size: 10px;
+          min-height: 48px;
+        }
+        .product-bottom {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .price {
+          font-size: 104px;
+        }
+        .buy-btn {
+          width: 100%;
+        }
+        .product-tools {
+          width: 100%;
+        }
+        .search-wrap {
+          max-width: none;
+          min-width: 100%;
+        }
+        .filter-select {
+          flex: 1;
+        }
+        .benefit-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta {
+          padding-bottom: 55px;
+        }
+        .cta-panel {
+          padding: 30px 24px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .cta-panel h2 {
+          font-size: 24px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+        }
+        .footer-grid > div:first-child {
+          grid-column: 1/-1;
+        }
+        .copyright {
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 390px) {
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+        .product-visual {
+          height: 180px;
+        }
+        .product-bottom {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topline">
+      Selamat datang di Gerai Pedia · Belanja praktis, transaksi lebih mudah
+    </div>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#beranda" aria-label="Gerai Pedia beranda">
+          <img
+            src="image/geraipedia-logo.png"
+            alt="Logo Gerai Pedia"
+            class="brand-logo"
+          />
+          <div>
+            <div class="brand-name">Gerai <span>Pedia</span></div>
+            <div class="brand-tag">Digital & Lifestyle Store</div>
+          </div>
+        </a>
+        <nav class="navlinks" id="navlinks">
+          <a href="#beranda">Beranda</a><a href="#kategori">Kategori</a
+          ><a href="#produk">Produk</a><a href="#tentang">Tentang Kami</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-primary" href="#produk"
+            >Jelajahi Produk <span>↗</span></a
+          ><button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <i></i> SATU TEMPAT UNTUK BERBAGAI KEBUTUHAN
+            </div>
+            <h1>Semua yang Anda butuhkan, <span>lebih mudah.</span></h1>
+            <p class="hero-copy">
+              Temukan produk digital dan kebutuhan fisik pilihan di Gerai Pedia.
+              Nikmati pengalaman belanja yang praktis, proses transaksi
+              sederhana, dan layanan yang responsif.
+            </p>
+            <div class="hero-buttons">
+              <a class="btn btn-primary" href="#produk"
+                >Mulai Belanja <span>→</span></a
+              ><a class="btn btn-light" href="#tentang">Kenali Gerai Pedia</a>
+            </div>
+            <div class="hero-note">
+              <span><b class="check">✓</b> Praktis dan mudah diakses</span
+              ><span><b class="check">✓</b> Pilihan produk beragam</span
+              ><span
+                ><b class="check">✓</b> Transaksi melalui tautan
+                pembayaran</span
+              >
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="art-glow"></div>
+            <img
+              class="hero-logo"
+              src="image/geraipedia-logo.png"
+              alt="Identitas visual Gerai Pedia"
+            />
+            <div class="floating-card float-one">
+              <span class="float-icon">✦</span>Produk pilihan<small
+                >Digital & kebutuhan fisik</small
+              >
+            </div>
+            <div class="floating-card float-two">
+              <span class="float-icon">↗</span>Belanja praktis<small
+                >Alur pembelian sederhana</small
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust-strip">
+        <div class="container trust-items">
+          <div class="trust-item">
+            <span class="trust-icon">⚡</span> Proses pembelian praktis
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">▣</span> Produk digital & fisik
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">♡</span> Layanan yang responsif
+          </div>
+        </div>
+      </div>
+
+      <section id="kategori">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Jelajahi pilihan</div>
+              <h2>Belanja sesuai kebutuhan</h2>
+              <p class="section-desc">
+                Pilih kategori untuk menemukan produk yang Anda cari.
+              </p>
+            </div>
+          </div>
+          <div class="category-grid">
+            <div class="category active" data-filter="Semua">
+              <div class="category-icon">✧</div>
+              <strong>Semua Produk</strong><small>Lihat seluruh katalog</small>
+            </div>
+            <div class="category" data-filter="Digital">
+              <div class="category-icon">▣</div>
+              <strong>Produk Digital</strong><small>Praktis dan instan</small>
+            </div>
+            <div class="category" data-filter="Fisik">
+              <div class="category-icon">▧</div>
+              <strong>Produk Fisik</strong><small>Kebutuhan sehari-hari</small>
+            </div>
+            <div class="category" data-filter="Lainnya">
+              <div class="category-icon">✦</div>
+              <strong>Lainnya</strong><small>Temukan pilihan lain</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="products-section" id="produk">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Katalog Gerai Pedia</div>
+              <h2>Produk pilihan untuk Anda</h2>
+              <p class="section-desc">
+                Pilih produk, periksa detailnya, lalu lanjutkan pembayaran
+                melalui tautan resmi yang tersedia.
+              </p>
+            </div>
+            <div class="product-tools">
+              <div class="search-wrap">
+                <span class="search-icon">⌕</span
+                ><input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Cari nama produk..."
+                  aria-label="Cari produk"
+                />
+              </div>
+              <select
+                class="filter-select"
+                id="sortSelect"
+                aria-label="Urutkan produk"
+              >
+                <option value="default">Urutkan: Default</option>
+                <option value="low">Harga terendah</option>
+                <option value="high">Harga tertinggi</option>
+                <option value="name">Nama A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <p class="notice">
+            * Harga, ketersediaan, deskripsi, dan tautan pembayaran mengikuti
+            informasi pada masing-masing produk. Pastikan seluruh data contoh
+            diganti sebelum website dipublikasikan.
+          </p>
+        </div>
+      </section>
+
+      <section class="benefit-section" id="tentang">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Mengapa Gerai Pedia?</div>
+              <h2>Belanja nyaman dimulai dari sini</h2>
+              <p class="section-desc">
+                Kami berupaya menyederhanakan cara Anda memenuhi kebutuhan
+                digital maupun fisik.
+              </p>
+            </div>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit">
+              <div class="category-icon">⚡</div>
+              <h3>Mudah & Efisien</h3>
+              <p>
+                Alur pemilihan produk dibuat sederhana agar Anda dapat menemukan
+                kebutuhan dan melanjutkan transaksi dengan nyaman.
+              </p>
+            </article>
+            <article class="benefit">
+              <div class="category-icon">◇</div>
+              <h3>Pilihan Beragam</h3>
+              <p>
+                Gabungan produk digital dan produk fisik dalam satu tempat untuk
+                membantu memenuhi berbagai kebutuhan Anda.
+              </p>
+            </article>
+            <article class="benefit">
+              <div class="category-icon">♡</div>
+              <h3>Pelayanan Responsif</h3>
+              <p>
+                Gerai Pedia berkomitmen menghadirkan pelayanan yang cepat,
+                informatif, dan dapat diandalkan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container">
+          <div class="cta-panel">
+            <div>
+              <h2>Siap menemukan kebutuhan Anda?</h2>
+              <p>
+                Jelajahi katalog Gerai Pedia dan temukan produk yang tepat hari
+                ini.
+              </p>
+            </div>
+            <a class="btn" href="#produk">Lihat Semua Produk&nbsp; →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img
+                src="image/geraipedia-logo.png"
+                alt="Logo Gerai Pedia"
+                class="footer-logo"
+              />
+            </div>
+            <p class="footer-about">
+              Penyedia kebutuhan produk digital dan fisik dengan mengutamakan
+              kemudahan, kecepatan, dan efisiensi dalam proses transaksi.
+            </p>
+          </div>
+          <div>
+            <h4>Navigasi</h4>
+            <div class="footer-links">
+              <a href="#beranda">Beranda</a
+              ><a href="#kategori">Kategori Produk</a
+              ><a href="#produk">Katalog Produk</a
+              ><a href="#tentang">Tentang Kami</a>
+            </div>
+          </div>
+          <div>
+            <h4>Informasi</h4>
+            <div class="footer-links">
+              <a href="#" id="contactLink">Hubungi Kami</a
+              ><a href="#produk">Cara Pembelian</a
+              ><a href="#tentang">Tentang Gerai Pedia</a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <span
+            >© <span id="year"></span> Gerai Pedia. Hak cipta dilindungi.</span
+          ><span>Belanja praktis, kebutuhan terpenuhi.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /*
+        PANDUAN MENAMBAHKAN PRODUK:
+        Salin salah satu objek di bawah, ubah datanya, lalu simpan file.
+        category: "Digital", "Fisik", atau "Lainnya"
+        paymentUrl: tempel tautan pembayaran Lynk.id / platform pembayaran Anda.
+        image: path gambar relatif dari folder website, contoh "image/image1.jpg".
+        price: angka tanpa titik/koma, misalnya 25000.
+      */
+      const products = [
+        {
+          id: 1,
+          name: "PENDARCAST - SCREEN MIRRORING HP 100% OFFLINE MELALUI HOTSPOT WIFI",
+          category: "Digital",
+          description:
+            "Ubah HP Anda Menjadi Layar Remote! Tampilkan Layar HP ke Berbagai Perangkat dengan Mudah, Cepat, dan Tanpa Internet! Kini Anda bisa menampilkan layar HP ke perangkat lain tanpa perlu koneksi internet, kabel data, atau aplikasi tambahan di perangkat penerima!",
+          price: 28000,
+          originalPrice: 150000,
+          discountPercent: 80,
+          featured: true,
+          emoji: "✧",
+          badge: "PRODUK UTAMA",
+          paymentUrl: "http://lynk.id/geraipedia/vvpd76qo6zkl",
+          image: "image/pendarcast-banner.png",
+          tone: "blue",
+        },
+        {
+          id: 2,
+          name: "UNLOCKIFY - SOLUSI PRAKTIS MEMBUKA FILE DAN FOLDER TERKUNCI DI WINDOWS!",
+          category: "Digital",
+          description:
+            "Pernah mengalami file atau folder yang tidak bisa diakses karena terkunci, muncul pesan Access Denied, atau mengalami kendala permission di Windows?.Kini saatnya mengatasi kendala tersebut dengan UNLOCKIFY!Unlockify merupakan aplikasi yang dirancang untuk membantu pengguna Windows mengatasi masalah akses pada file dan folder yang terkunci. Dengan solusi yang praktis dan mudah digunakan, Anda dapat mengelola kembali akses file tanpa harus repot melakukan pengaturan secara manual yang rumit.",
+          price: 18000,
+          emoji: "▧",
+          badge: "Pilihan gerai",
+          paymentUrl: "http://lynk.id/geraipedia/j9xvo709dvrv",
+          image: "image/unlockify-banner.jpeg",
+          tone: "orange",
+        },
+        {
+          id: 3,
+          name: "ADOBE PHOTOSHOP CS6",
+          category: "Digital",
+          description:
+            "Aplikasi desain grafis dan pengolahan gambar yang membantu kamu menghasilkan karya visual dengan lebih mudah dan profesional. Cocok digunakan untuk kebutuhan desain grafis, editing foto, pembuatan poster, banner, manipulasi gambar, hingga berbagai kebutuhan visual lainnya.",
+          price: 24000,
+          emoji: "▣",
+          badge: "Praktis",
+          paymentUrl: "http://lynk.id/geraipedia/2wqy57g311eq",
+          image: "image/adobe-photoshop-banner.jpeg",
+          tone: "green",
+        },
+      ];
+
+      const rupiah = (n) =>
+        new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          maximumFractionDigits: 0,
+        }).format(n);
+      let activeCategory = "Semua";
+      const grid = document.getElementById("productGrid");
+
+      function renderProducts() {
+        const term = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+        const sort = document.getElementById("sortSelect").value;
+        let list = products.filter(
+          (p) =>
+            (activeCategory === "Semua" ||
+              p.category === activeCategory ||
+              (activeCategory === "Lainnya" && p.category === "Lainnya")) &&
+            (p.name.toLowerCase().includes(term) ||
+              p.description.toLowerCase().includes(term)),
+        );
+        if (sort === "low") list.sort((a, b) => a.price - b.price);
+        if (sort === "high") list.sort((a, b) => b.price - a.price);
+        if (sort === "name")
+          list.sort((a, b) => a.name.localeCompare(b.name, "id"));
+        if (!list.length) {
+          grid.innerHTML =
+            '<div class="empty-state"><b>Produk tidak ditemukan</b>Coba kata kunci atau kategori lainnya.</div>';
+          return;
+        }
+        grid.innerHTML = list
+          .map((p) => {
+            const visual = p.image
+              ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">`
+              : `<div class="product-emoji">${escapeHtml(p.emoji || "✦")}</div>`;
+            const validLink =
+              p.paymentUrl &&
+              !p.paymentUrl.includes("ganti-link-pembayaran") &&
+              p.paymentUrl.startsWith("https://");
+            const discounted = Number(p.discountPercent) > 0;
+            const finalPrice = discounted
+              ? Math.round(
+                  (Number(p.originalPrice || p.price) || 0) *
+                    (1 - Number(p.discountPercent) / 100),
+                )
+              : Number(p.price) || 0;
+            return `<article class="product-card ${p.featured ? "product-featured" : ""}">
+            <div class="product-visual ${escapeHtml(p.tone || "blue")}">${visual}<span class="product-badge">${escapeHtml(p.badge || p.category)}</span>${discounted ? `<span class="discount-ribbon">HEMAT ${escapeHtml(p.discountPercent)}%</span>` : ""}${p.featured ? '<span class="featured-tag">★ REKOMENDASI UTAMA</span>' : ""}</div>
+            <div class="product-content"><div class="product-category">${escapeHtml(p.category)}${p.featured ? " · PILIHAN TERBAIK" : ""}</div><h3 class="product-title">${escapeHtml(p.name)}</h3><p class="product-desc">${escapeHtml(p.description)}</p>
+            <div class="product-bottom"><div class="price-wrap">${discounted ? `<span class="old-price">${rupiah(Number(p.originalPrice || p.price) || 0)}</span>` : ""}<div class="price">${rupiah(finalPrice)}</div>${discounted ? `<span class="saving-note">Diskon ${escapeHtml(p.discountPercent)}% · Promo contoh</span>` : ""}</div>
+            <a class="btn btn-primary buy-btn" href="${validLink ? escapeHtml(p.paymentUrl) : "#"}" ${validLink ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true" onclick="alert(\'Tautan pembayaran produk ini belum diatur. Silakan hubungi Gerai Pedia.\');return false;"'}>Beli Sekarang ↗</a></div></div>
+          </article>`;
+          })
+          .join("");
+      }
+      function escapeHtml(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", renderProducts);
+      document
+        .getElementById("sortSelect")
+        .addEventListener("change", renderProducts);
+      document.querySelectorAll(".category").forEach((el) =>
+        el.addEventListener("click", () => {
+          activeCategory = el.dataset.filter;
+          document
+            .querySelectorAll(".category")
+            .forEach((c) => c.classList.toggle("active", c === el));
+          renderProducts();
+          if (window.innerWidth < 700)
+            document
+              .getElementById("produk")
+              .scrollIntoView({ behavior: "smooth" });
+        }),
+      );
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", () =>
+          document.getElementById("navlinks").classList.toggle("open"),
+        );
+      document
+        .querySelectorAll(".navlinks a")
+        .forEach((a) =>
+          a.addEventListener("click", () =>
+            document.getElementById("navlinks").classList.remove("open"),
+          ),
+        );
+      document.getElementById("year").textContent = new Date().getFullYear();
+      // Ganti nomor WhatsApp di bawah ini, format internasional tanpa tanda + atau spasi.
+      const whatsappNumber = "6281234567890";
+      document.getElementById("contactLink").href =
+        "https://wa.me/" + whatsappNumber;
+      renderProducts();
+    </script>
+  </body>
+</html>
