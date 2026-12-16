@@ -1156,17 +1156,13 @@
         white-space: nowrap;
         overflow: hidden;
         vertical-align: bottom;
-        animation:
-          typing 2.5s steps(12, end) 0.7s both,
-          cursorBlink 0.75s step-end infinite;
+        min-height: 1.1em;
+        animation: cursorBlink 0.7s step-end infinite;
       }
 
-      @keyframes typing {
-        from {
-          width: 0;
-        }
-        to {
-          width: 12ch;
+      @keyframes cursorBlink {
+        50% {
+          border-color: transparent;
         }
       }
 
@@ -1350,7 +1346,7 @@
             </div>
             <h1>
               Semua yang Anda butuhkan,
-              <span class="typing-text">lebih mudah.</span>
+              <span class="typing-text" id="typingText"></span>
             </h1>
             <p class="hero-copy">
               Temukan produk digital dan kebutuhan fisik pilihan di Gerai Pedia.
@@ -1764,10 +1760,52 @@
           ),
         );
       document.getElementById("year").textContent = new Date().getFullYear();
-      // Ganti nomor WhatsApp di bawah ini, format internasional tanpa tanda + atau spasi.
       const whatsappNumber = "6281234567890";
       document.getElementById("contactLink").href =
         "https://wa.me/" + whatsappNumber;
+
+      // Typing Text Header Animation
+      const typingElement = document.getElementById("typingText");
+
+      const typingWords = [
+        "lebih mudah.",
+        "lebih praktis.",
+        "lebih cepat.",
+        "lebih unik",
+        "lebih efisien.",
+        "lebih terpercaya.",
+      ];
+
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeLoop() {
+        const currentWord = typingWords[wordIndex];
+
+        if (isDeleting) {
+          charIndex--;
+        } else {
+          charIndex++;
+        }
+
+        typingElement.textContent = currentWord.substring(0, charIndex);
+
+        let speed = isDeleting ? 55 : 100;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          speed = 1500;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % typingWords.length;
+          speed = 400;
+        }
+
+        setTimeout(typeLoop, speed);
+      }
+
+      typeLoop();
 
       renderProducts();
     </script>
