@@ -1391,7 +1391,7 @@
             const validLink =
               p.paymentUrl &&
               !p.paymentUrl.includes("ganti-link-pembayaran") &&
-              p.paymentUrl.startsWith("https://");
+              /^https?:\/\//i.test(p.paymentUrl);
             const discounted = Number(p.discountPercent) > 0;
             const finalPrice = discounted
               ? Math.round(
@@ -1454,7 +1454,7 @@
         );
       document.getElementById("year").textContent = new Date().getFullYear();
       // Ganti nomor WhatsApp di bawah ini, format internasional tanpa tanda + atau spasi.
-      const whatsappNumber = "6281234567890";
+      const whatsappNumber = "6285788547941";
       document.getElementById("contactLink").href =
         "https://wa.me/" + whatsappNumber;
       renderProducts();
