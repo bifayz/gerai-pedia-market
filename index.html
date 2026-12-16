@@ -1402,7 +1402,7 @@
             return `<article class="product-card ${p.featured ? "product-featured" : ""}">
             <div class="product-visual ${escapeHtml(p.tone || "blue")}">${visual}<span class="product-badge">${escapeHtml(p.badge || p.category)}</span>${discounted ? `<span class="discount-ribbon">HEMAT ${escapeHtml(p.discountPercent)}%</span>` : ""}${p.featured ? '<span class="featured-tag">★ REKOMENDASI UTAMA</span>' : ""}</div>
             <div class="product-content"><div class="product-category">${escapeHtml(p.category)}${p.featured ? " · PILIHAN TERBAIK" : ""}</div><h3 class="product-title">${escapeHtml(p.name)}</h3><p class="product-desc">${escapeHtml(p.description)}</p>
-            <div class="product-bottom"><div class="price-wrap">${discounted ? `<span class="old-price">${rupiah(Number(p.originalPrice || p.price) || 0)}</span>` : ""}<div class="price">${rupiah(finalPrice)}</div>${discounted ? `<span class="saving-note">Diskon ${escapeHtml(p.discountPercent)}% · Promo contoh</span>` : ""}</div>
+            <div class="product-bottom"><div class="price-wrap">${discounted ? `<span class="old-price">${rupiah(Number(p.originalPrice || p.price) || 0)}</span>` : ""}<div class="price">${rupiah(finalPrice)}</div>${discounted ? `<span class="saving-note">Diskon ${escapeHtml(p.discountPercent)}%</span>` : ""}</div>
             <a class="btn btn-primary buy-btn" href="${validLink ? escapeHtml(p.paymentUrl) : "#"}" ${validLink ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true" onclick="alert(\'Tautan pembayaran produk ini belum diatur. Silakan hubungi Gerai Pedia.\');return false;"'}>Beli Sekarang ↗</a></div></div>
           </article>`;
           })
