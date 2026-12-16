@@ -1123,6 +1123,191 @@
           width: 100%;
         }
       }
+
+      /*  GERAI PEDIA - PREMIUM ANIMATIONS */
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .hero-grid > div:first-child {
+        animation: heroEnter 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      .hero-art {
+        animation: heroEnter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      @keyframes heroEnter {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .typing-text {
+        display: inline-block;
+        color: var(--blue);
+        border-right: 3px solid var(--orange);
+        white-space: nowrap;
+        overflow: hidden;
+        vertical-align: bottom;
+        animation:
+          typing 2.5s steps(12, end) 0.7s both,
+          cursorBlink 0.75s step-end infinite;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 12ch;
+        }
+      }
+
+      @keyframes cursorBlink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      .hero-logo {
+        animation: floatPremium 5s ease-in-out infinite;
+      }
+
+      @keyframes floatPremium {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* Floating cards */
+      .floating-card {
+        animation: cardFloat 4s ease-in-out infinite;
+      }
+
+      .float-two {
+        animation-delay: 1.2s;
+      }
+
+      @keyframes cardFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .category {
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+
+      .category:hover {
+        transform: translateY(-7px) scale(1.02);
+      }
+
+      .product-card {
+        animation: productEnter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 45px rgba(8, 66, 120, 0.13);
+      }
+
+      @keyframes productEnter {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Product image zoom */
+      .product-visual img {
+        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .product-card:hover .product-visual img {
+        transform: scale(1.07);
+      }
+
+      .btn {
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          filter 0.25s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.08);
+      }
+
+      .btn:active {
+        transform: scale(0.96);
+      }
+
+      .section-head {
+        transition: opacity 0.6s ease;
+      }
+
+      .cta-panel {
+        transition: box-shadow 0.4s ease;
+      }
+
+      .cta-panel:hover {
+        box-shadow: 0 20px 55px rgba(8, 66, 120, 0.2);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1163,7 +1348,10 @@
             <div class="eyebrow">
               <i></i> SATU TEMPAT UNTUK BERBAGAI KEBUTUHAN
             </div>
-            <h1>Semua yang Anda butuhkan, <span>lebih mudah.</span></h1>
+            <h1>
+              Semua yang Anda butuhkan,
+              <span class="typing-text">lebih mudah.</span>
+            </h1>
             <p class="hero-copy">
               Temukan produk digital dan kebutuhan fisik pilihan di Gerai Pedia.
               Nikmati pengalaman belanja yang praktis, proses transaksi
@@ -1502,6 +1690,35 @@
           })
           .join("");
       }
+
+      // Scroll Reveal Animation
+      const revealElements = document.querySelectorAll(
+        "section:not(.hero), .trust-item, .category, .benefit, .cta-panel",
+      );
+
+      revealElements.forEach((element) => {
+        element.classList.add("reveal");
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -35px 0px",
+        },
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+
       function escapeHtml(value) {
         return String(value ?? "").replace(
           /[&<>"']/g,
@@ -1548,9 +1765,10 @@
         );
       document.getElementById("year").textContent = new Date().getFullYear();
       // Ganti nomor WhatsApp di bawah ini, format internasional tanpa tanda + atau spasi.
-      const whatsappNumber = "6285788547941";
+      const whatsappNumber = "6281234567890";
       document.getElementById("contactLink").href =
         "https://wa.me/" + whatsappNumber;
+
       renderProducts();
     </script>
   </body>
